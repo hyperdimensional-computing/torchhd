@@ -862,7 +862,14 @@ class Sinusoid(nn.Module):
     r"""Embedding using a nonlinear random projection
 
     Implemented based on `Scalable Edge-Based Hyperdimensional Learning System with Brain-Like Neural Adaptation <https://dl.acm.org/doi/abs/10.1145/3458817.3480958>`_.
-    It computes :math:`\cos(x \Phi^{\mathsf{T}} + b) \odot \sin(x \Phi^{\mathsf{T}})` where :math:`\Phi \in \mathbb{R}^{d \times m}` is a matrix whose rows are uniformly sampled at random from the surface of an :math:`d`-dimensional unit sphere and :math:`b \in \mathbb{R}^{d}` is a vectors whose elements are sampled uniformly at random between 0 and :math:`2\pi`.
+    It computes :math:`\cos(x \Phi^{\mathsf{T}} + b) \odot \sin(x \Phi^{\mathsf{T}})` where :math:`\Phi \in \mathbb{R}^{d \times m}` is a matrix whose rows are uniformly sampled at random from the surface of the unit sphere in :math:`\mathbb{R}^{m}` and :math:`b \in \mathbb{R}^{d}` is a vector whose elements are sampled uniformly at random between 0 and :math:`2\pi`.
+
+    This construction is related to the random Fourier features introduced by Rahimi and Recht in
+    `Random Features for Large-Scale Kernel Machines <https://proceedings.neurips.cc/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html>`_.
+    Writing :math:`z = x\Phi^{\mathsf{T}}`, the identity
+    :math:`\cos(z+b)\odot\sin(z) = \tfrac{1}{2}(\sin(2z+b)-\sin(b))`
+    makes the relationship explicit: each component is a sinusoidal random feature with a bias-dependent offset.
+    For a related encoding with frequencies sampled to approximate a chosen similarity kernel, see :class:`FractionalPower`.
 
     Args:
         in_features (int): the dimensionality of the input feature vector.
