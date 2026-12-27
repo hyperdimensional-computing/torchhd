@@ -36,7 +36,6 @@ from torchhd.tensors.fhrr import FHRRTensor, type_conversion as fhrr_type_conver
 from torchhd.tensors.hrr import HRRTensor
 from torchhd.types import VSAOptions
 
-
 __all__ = [
     "Empty",
     "Identity",

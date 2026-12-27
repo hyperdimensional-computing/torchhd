@@ -99,7 +99,6 @@ class CGRTensor(BaseMCRTensor):
             requires_grad=requires_grad,
         )
 
-
     def bundle(self, other: "CGRTensor") -> "CGRTensor":
         r"""Bundle the hypervector with majority voting. Ties might be broken at random. However, the expected result is that the tie representing the lowest value wins.
 
@@ -173,4 +172,3 @@ class CGRTensor(BaseMCRTensor):
 
     def cosine_similarity(self, others: "CGRTensor", *, dtype=None) -> Tensor:
         return super().cosine_similarity(others, dtype=dtype)
-

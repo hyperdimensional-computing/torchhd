@@ -13,7 +13,6 @@ import torchhd
 from torchhd.models import Centroid
 from torchhd import embeddings
 
-
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Using {} device".format(device))
 
