@@ -87,13 +87,4 @@ def supported_dtype(
     return dtype in vsa_tensor.supported_dtypes
 
 
-vsa_tensors = [
-    "BSC",
-    "MAP",
-    "HRR",
-    "FHRR",
-    "BSBC",
-    "VTB",
-    "MCR",
-    "CGR"
-]
+vsa_tensors = ["BSC", "MAP", "HRR", "FHRR", "BSBC", "VTB", "MCR", "CGR"]

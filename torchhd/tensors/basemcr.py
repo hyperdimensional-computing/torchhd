@@ -327,24 +327,27 @@ class BaseMCRTensor(VSATensor):
 
     def dot_similarity(self, others: "BaseMCRTensor", *, dtype=None) -> Tensor:
         """Based on 'Manhattan Distance in a Modular Space'.
-            Distance of two elements devided by the avearage distance of two random numbers.
+        Distance of two elements devided by the avearage distance of two random numbers.
         """
         if dtype is None:
             dtype = torch.get_default_dtype()
 
-        random_distance = self.block_size/4
-
+        random_distance = self.block_size / 4
 
         if self.dim() > 1 and others.dim() > 1:
-            aminusb = torch.remainder(self.unsqueeze(-2) - others.unsqueeze(-3), self.block_size)
-            bminusa = torch.remainder(others.unsqueeze(-3) - self.unsqueeze(-2), self.block_size)
+            aminusb = torch.remainder(
+                self.unsqueeze(-2) - others.unsqueeze(-3), self.block_size
+            )
+            bminusa = torch.remainder(
+                others.unsqueeze(-3) - self.unsqueeze(-2), self.block_size
+            )
         else:
             aminusb = torch.remainder(self - others, self.block_size)
             bminusa = torch.remainder(others - self, self.block_size)
-        distance = torch.min(aminusb,bminusa)
-        normalized_distance = distance/random_distance
+        distance = torch.min(aminusb, bminusa)
+        normalized_distance = distance / random_distance
 
-        return torch.sum(1-normalized_distance, dim=-1, dtype=dtype)
+        return torch.sum(1 - normalized_distance, dim=-1, dtype=dtype)
 
     def cosine_similarity(self, others: "BaseMCRTensor", *, dtype=None) -> Tensor:
         """Cosine similarity with other hypervectors"""

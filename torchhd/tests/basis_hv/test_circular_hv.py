@@ -128,7 +128,7 @@ class Testcircular:
         else:
             hv = functional.circular(8, 1000000, vsa, generator=generator, dtype=dtype)
 
-        for i in range(8-1):
+        for i in range(8 - 1):
             sims = functional.cosine_similarity(hv[0], hv)
             sims_diff = sims[:-1] - sims[1:]
             assert torch.all(
@@ -138,7 +138,7 @@ class Testcircular:
             assert torch.allclose(
                 sims_diff.abs(), torch.tensor(0.25, dtype=sims_diff.dtype), atol=0.005
             ), f"element #{i}: similarity decreases linearly"
-            hv = torch.roll(hv,1,0)
+            hv = torch.roll(hv, 1, 0)
 
     @pytest.mark.parametrize("sparsity", [0.0, 0.1, 0.756, 1.0])
     @pytest.mark.parametrize("dtype", torch_dtypes)

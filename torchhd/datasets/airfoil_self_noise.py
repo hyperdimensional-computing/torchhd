@@ -126,9 +126,7 @@ class AirfoilSelfNoise(data.Dataset):
 
     def _load_data(self):
         file_name = "airfoil_self_noise.dat"
-        data = pd.read_csv(
-            os.path.join(self.root, file_name), delim_whitespace=True, header=None
-        )
+        data = pd.read_csv(os.path.join(self.root, file_name), sep=r"\s+", header=None)
         self.data = torch.tensor(data.values[:, :-1], dtype=torch.float)
         self.targets = torch.tensor(data.values[:, -1], dtype=torch.float)
 

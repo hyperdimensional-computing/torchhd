@@ -115,31 +115,53 @@ class TestBundle:
 
         if vsa == "MCR":
             x = torch.tensor([1, 3, 5, 7, 9, 0, 2, 4, 6, 8], dtype=dtype)
-            x = functional.ensure_vsa_tensor(x,'MCR')
+            x = functional.ensure_vsa_tensor(x, "MCR")
             x.block_size = 10
             y = torch.tensor([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], dtype=dtype)
-            y = functional.ensure_vsa_tensor(y,'MCR')
+            y = functional.ensure_vsa_tensor(y, "MCR")
             y.block_size = 10
 
             res = functional.bundle(x, y)
 
-            possible_values = [[0,1], [1,2], [3,4], [5], [6,7,1,2], [2,3,7,8], [4],[5,6], [7], [8,9]]
+            possible_values = [
+                [0, 1],
+                [1, 2],
+                [3, 4],
+                [5],
+                [6, 7, 1, 2],
+                [2, 3, 7, 8],
+                [4],
+                [5, 6],
+                [7],
+                [8, 9],
+            ]
             for i in range(10):
-                assert (res[i].item() in possible_values[i])
+                assert res[i].item() in possible_values[i]
 
         if vsa == "CGR":
             x = torch.tensor([1, 3, 5, 7, 9, 0, 2, 4, 6, 8], dtype=dtype)
-            x = functional.ensure_vsa_tensor(x,'CGR')
+            x = functional.ensure_vsa_tensor(x, "CGR")
             x.block_size = 10
             y = torch.tensor([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], dtype=dtype)
-            y = functional.ensure_vsa_tensor(y,'CGR')
+            y = functional.ensure_vsa_tensor(y, "CGR")
             y.block_size = 10
 
             res = functional.bundle(x, y)
 
-            possible_values = [[1,0], [3,1], [5,2], [7,3], [9,4], [0,5], [2,6], [4,7], [6,8], [8,9]]
+            possible_values = [
+                [1, 0],
+                [3, 1],
+                [5, 2],
+                [7, 3],
+                [9, 4],
+                [0, 5],
+                [2, 6],
+                [4, 7],
+                [6, 8],
+                [8, 9],
+            ]
             for i in range(10):
-                assert (res[i].item() in possible_values[i])
+                assert res[i].item() in possible_values[i]
 
         assert res.dtype == dtype
 
@@ -199,7 +221,7 @@ class TestPermute:
                 0
             ), "all element must not be the same"
 
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             hv = functional.random(1, 10000, vsa, dtype=dtype, block_size=1024)
         else:
             hv = functional.random(1, 10000, vsa, dtype=dtype)
@@ -286,7 +308,7 @@ class TestCleanup:
             )
         else:
             hv = functional.random(5, 100, vsa, dtype=dtype, generator=generator)
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             noise = functional.random(
                 1, 100, vsa, dtype=dtype, generator=generator, block_size=1024
             )
@@ -304,13 +326,13 @@ class TestCleanup:
         generator = torch.Generator()
         generator.manual_seed(2147483644)
 
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             hv = functional.random(
                 5, 100, vsa, dtype=dtype, generator=generator, block_size=1024
             )
         else:
             hv = functional.random(5, 100, vsa, dtype=dtype, generator=generator)
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             noise = functional.random(
                 1, 100, vsa, dtype=dtype, generator=generator, block_size=1024
             )
@@ -326,7 +348,7 @@ class TestCleanup:
             return
 
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             hv = functional.random(
                 5, 100, vsa, dtype=dtype, device=device, block_size=1024
             )
@@ -354,7 +376,7 @@ class TestRandsel:
         res = functional.randsel(a, b, p=0, generator=generator)
         assert torch.all(b == res)
 
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             a, b = functional.random(
                 2, 1000, vsa, dtype=dtype, generator=generator, block_size=1024
             )
@@ -363,7 +385,7 @@ class TestRandsel:
         res = functional.randsel(a, b, p=1, generator=generator)
         assert torch.all(a == res)
 
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             a, b = functional.random(
                 2, 1000, vsa, dtype=dtype, generator=generator, block_size=1024
             )
@@ -380,7 +402,7 @@ class TestRandsel:
             return
 
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             a, b = functional.random(
                 2, 100, vsa, dtype=dtype, device=device, block_size=1024
             )
@@ -413,7 +435,7 @@ class TestMultiRandsel:
         )
         assert torch.all(x[2] == res)
 
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             x = functional.random(4, 1000, vsa, dtype=dtype, block_size=1024)
         else:
             x = functional.random(4, 1024, vsa, dtype=dtype)
@@ -422,7 +444,7 @@ class TestMultiRandsel:
         )
         assert torch.all((x[0] == res) | (x[2] == res))
 
-        if  vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
+        if vsa == "BSBC" or vsa == "MCR" or vsa == "CGR":
             x = functional.random(4, 1000, vsa, dtype=dtype, block_size=1024)
         else:
             x = functional.random(4, 1024, vsa, dtype=dtype)

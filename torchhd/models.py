@@ -32,7 +32,6 @@ import torch.nn.init as init
 import torchhd.functional as functional
 import torchhd.embeddings as embeddings
 
-
 __all__ = [
     "Centroid",
     "IntRVFL",

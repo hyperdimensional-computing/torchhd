@@ -39,7 +39,6 @@ from torchhd.tensors.mcr import MCRTensor
 from torchhd.tensors.cgr import CGRTensor
 from torchhd.types import VSAOptions
 
-
 __all__ = [
     "ensure_vsa_tensor",
     "empty",

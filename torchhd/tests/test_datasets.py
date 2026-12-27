@@ -7,7 +7,6 @@ import torch.utils.data as data
 import torchhd.datasets
 from torchhd.datasets import UCIClassificationBenchmark
 
-
 dataset_metadata = {
     "Abalone": (8, 3, 3133),
     "AcuteInflammation": (6, 2, 90),

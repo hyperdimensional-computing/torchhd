@@ -160,7 +160,9 @@ class MCRTensor(BaseMCRTensor):
         # the sum will be 0 + 0j and it makes the final result to be nan.
         # We return the average of two operands in such a case.
         is_zero = torch.isclose(sum_of_phasors, torch.zeros_like(sum_of_phasors))
-        result = torch.where(is_zero, torch.mean(self, dim=-2, dtype=torch.float), result).round()
+        result = torch.where(
+            is_zero, torch.mean(self, dim=-2, dtype=torch.float), result
+        ).round()
 
         return torch.remainder(result, self.block_size).type(self.dtype)
 
@@ -185,4 +187,3 @@ class MCRTensor(BaseMCRTensor):
 
     def cosine_similarity(self, others: "MCRTensor", *, dtype=None) -> Tensor:
         return super().cosine_similarity(others, dtype=dtype)
-
